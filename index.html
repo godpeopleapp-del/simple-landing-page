@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyBrand — 당신의 비즈니스를 온라인으로</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+    }
+
+    /* ── 네비게이션 ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(15,15,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+    .logo span { color: #7C3AED; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      padding: 9px 22px;
+      background: #7C3AED;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #6D28D9; }
+
+    /* ── 히어로 섹션 ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      background: radial-gradient(ellipse at 50% 30%, rgba(124,58,237,0.15) 0%, transparent 60%);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 100px;
+      font-size: 12px;
+      color: #A78BFA;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, #7C3AED, #EC4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: clamp(16px, 2vw, 20px);
+      color: rgba(255,255,255,0.55);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-primary {
+      padding: 14px 32px;
+      background: #7C3AED;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary:hover { background: #6D28D9; transform: translateY(-1px); }
+    .btn-secondary {
+      padding: 14px 32px;
+      background: transparent;
+      color: rgba(255,255,255,0.75);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+    /* ── 통계 ── */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 72px;
+      padding-top: 48px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -1px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 4px;
+    }
+
+    /* ── 기능 섹션 ── */
+    .features {
+      padding: 100px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #7C3AED;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 16px;
+      color: rgba(255,255,255,0.5);
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      padding: 28px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .feature-card:hover {
+      border-color: rgba(124,58,237,0.3);
+      background: rgba(124,58,237,0.05);
+    }
+    .feature-icon {
+      width: 44px; height: 44px;
+      background: rgba(124,58,237,0.15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    .feature-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .feature-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+    }
+
+    /* ── CTA 섹션 ── */
+    .cta-section {
+      padding: 100px 24px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 50%, rgba(124,58,237,0.12) 0%, transparent 65%);
+    }
+    .cta-section h2 {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    .cta-section p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 36px;
+    }
+
+    /* ── 푸터 ── */
+    footer {
+      padding: 32px 48px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer .logo { font-size: 16px; }
+    footer p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── 반응형 ── */
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .features { padding: 60px 20px; }
+      .stats { gap: 32px; }
+      footer { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 네비게이션 -->
+  <nav>
+    <div class="logo">My<span>Brand</span></div>
+    <div class="nav-links">
+      <a href="#features">기능</a>
+      <a href="#pricing">요금제</a>
+      <a href="#about">소개</a>
+    </div>
+    <button class="nav-cta">무료 시작하기</button>
+  </nav>
+
+  <!-- 히어로 -->
+  <section class="hero">
+    <div class="badge">✨ 새로운 AI 기반 플랫폼 출시</div>
+    <h1>당신의 아이디어를<br /><span class="highlight">3분 만에 사이트로</span></h1>
+    <p>복잡한 코딩 없이 AI가 자동으로 사이트를 만들어 드립니다. 지금 바로 시작해보세요.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary">무료로 시작하기 →</button>
+      <button class="btn-secondary">데모 보기</button>
+    </div>
+
+    <!-- 통계 -->
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-value">12,000+</div>
+        <div class="stat-label">활성 사이트</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">3분</div>
+        <div class="stat-label">평균 완성 시간</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">98%</div>
+        <div class="stat-label">고객 만족도</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">무료</div>
+        <div class="stat-label">시작 비용</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 기능 섹션 -->
+  <section class="features" id="features">
+    <div class="section-label">Features</div>
+    <h2 class="section-title">왜 MyBrand인가요?</h2>
+    <p class="section-desc">복잡한 설정 없이 누구나 쉽게 전문적인 사이트를 만들 수 있습니다.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">3분 완성</div>
+        <div class="feature-desc">AI가 업종에 맞는 콘텐츠를 자동 생성합니다. 복잡한 설정 없이 즉시 배포.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <div class="feature-title">전용 URL 발급</div>
+        <div class="feature-desc">yourshop.mybrand.kr 형태의 전용 주소를 클릭 한 번으로 발급받으세요.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✨</div>
+        <div class="feature-title">AI 콘텐츠 생성</div>
+        <div class="feature-desc">업종명만 입력하면 메뉴 설명, 홍보 문구, 브랜드 스토리를 AI가 작성합니다.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">실시간 분석</div>
+        <div class="feature-desc">방문자 통계와 AI 기반 비즈니스 인사이트를 대시보드에서 확인하세요.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <div class="feature-title">모바일 최적화</div>
+        <div class="feature-desc">모든 기기에서 완벽하게 보이는 반응형 디자인이 자동 적용됩니다.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">보안 & 안정성</div>
+        <div class="feature-desc">SSL 인증서 자동 발급과 99.9% 업타임으로 안전하게 운영됩니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>지금 바로 시작해보세요</h2>
+    <p>신용카드 없이 무료로 시작할 수 있습니다.</p>
+    <button class="btn-primary" style="font-size:16px; padding:16px 40px;">무료로 시작하기 →</button>
+  </section>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="logo">My<span>Brand</span></div>
+    <p>© 2025 MyBrand. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
